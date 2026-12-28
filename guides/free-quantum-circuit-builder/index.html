@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Build a quantum circuit for free, in your browser | Quantum ML</title>
+    <meta name="description" content="Build, run and export a quantum circuit without installing anything: gate palette, keyboard controls, probabilities, Bloch vectors and Python export." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/guides/free-quantum-circuit-builder/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="Build a quantum circuit for free, in your browser | Quantum ML" />
+    <meta property="og:description" content="Build, run and export a quantum circuit without installing anything: gate palette, keyboard controls, probabilities, Bloch vectors and Python export." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/guides/free-quantum-circuit-builder/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Build a quantum circuit for free, in your browser | Quantum ML" />
+    <meta name="twitter:description" content="Build, run and export a quantum circuit without installing anything: gate palette, keyboard controls, probabilities, Bloch vectors and Python export." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Build a quantum circuit for free, in your browser","description":"Build, run and export a quantum circuit without installing anything: gate palette, keyboard controls, probabilities, Bloch vectors and Python export.","url":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/free-quantum-circuit-builder/","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Quantum ML","url":"https://benjaminpilotte-ops.github.io/quantum-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/"},{"@type":"ListItem","position":3,"name":"Build a quantum circuit for free, in your browser","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/free-quantum-circuit-builder/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/ContentPage-QdiTk9nW.js">
+  </head>
+  <body>
+    <div id="app" data-route="/guides/free-quantum-circuit-builder"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/guides/free-quantum-circuit-builder"><!--$s--><section class="site-page doc"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/guides">Guides</a></li><li aria-current="page">Build a circuit</li></ol></nav><div class="doc-grid"><nav class="doc-nav doc-nav--section" aria-label="Guides"><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder" aria-current="page">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav><details class="doc-contents no-print"><summary>Contents</summary><nav class="doc-nav" aria-label="Contents"><p class="doc-nav__title">On this page</p><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#your-first-circuit-in-five-steps">Your first circuit in five steps</a></li><li><a href="#check-the-lab-s-answer-independently">Check the lab's answer independently</a></li><li><a href="#limits-to-know-about">Limits to know about</a></li><li><a href="#learn-while-you-build">Learn while you build</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder" aria-current="page">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav></details><article class="doc-body"><div class="prose"><h1 id="build-a-quantum-circuit-for-free-in-your-browser">Build a quantum circuit for free, in your browser</h1>
+<p><strong>Question this page answers:</strong> how can I build, test and export a small quantum circuit for free, without installing anything?</p>
+</div><div class="btn-row no-print"><a href="/quantum-ml/lab?preset=blank-2q" class="q-btn q-btn-primary"><span class="q-btn-body"><span>Try it in the lab</span></span></a></div><div class="prose"><h2 id="what-you-can-do">What you can do</h2>
+<p>The <a href="/quantum-ml/lab?preset=blank-2q">lab</a> runs entirely in your browser. You can:</p>
+<ul>
+<li>place H, X, Y, Z, RX, RY, RZ, CNOT and measurement gates by dragging them or with the keyboard;</li>
+<li>edit rotation angles, undo, redo and reset;</li>
+<li>read exact state probabilities and each qubit&#39;s Bloch vector, or switch to a fixed number of shots with a seed;</li>
+<li>add simple noise (depolarising and readout) to see how results degrade;</li>
+<li>export the circuit as a standalone NumPy script or as OpenQASM 2 or 3.</li>
+</ul>
+<p>Your circuit stays in your browser. Nothing is uploaded while you build.</p>
+<h2 id="your-first-circuit-in-five-steps">Your first circuit in five steps</h2>
+<ol>
+<li>Open the <a href="/quantum-ml/lab?preset=blank-2q">empty two-qubit circuit</a>.</li>
+<li>Put <strong>H</strong> on qubit 0 (select the wire, press <code>H</code>).</li>
+<li>Add <strong>CNOT</strong> with control 0 and target 1.</li>
+<li>Run. You should see 00 and 11 at 0.5 each: a Bell pair, explained in the <a href="/quantum-ml/academy/qm-fundamentals-03">entanglement lesson</a>.</li>
+<li>Add <strong>RY(0.5)</strong> on qubit 1 and run again. The four probabilities change; predict them first.</li>
+</ol>
+<h2 id="check-the-lab-s-answer-independently">Check the lab&#39;s answer independently</h2>
+<p>You should not have to trust any simulator, including ours. Write your circuit as a short list of gates (qubit 0 is the rightmost bitstring digit). The script below reads that list and recomputes the probabilities with plain matrices, a different method from the lab&#39;s engine.</p>
+<pre tabindex="0"><code class="language-python">import json
+import numpy as np
+
+# Write your own gates here, in the order they appear in the circuit.
+circuit = json.loads(&quot;&quot;&quot;
+{&quot;nQubits&quot;: 2, &quot;gates&quot;: [
+  {&quot;op&quot;: &quot;h&quot;, &quot;targets&quot;: [0]},
+  {&quot;op&quot;: &quot;cx&quot;, &quot;targets&quot;: [0, 1]},
+  {&quot;op&quot;: &quot;ry&quot;, &quot;targets&quot;: [1], &quot;theta&quot;: 0.5},
+  {&quot;op&quot;: &quot;measure&quot;, &quot;targets&quot;: [0]},
+  {&quot;op&quot;: &quot;measure&quot;, &quot;targets&quot;: [1]}
+]}
+&quot;&quot;&quot;)
+
+h = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+mats = {&quot;h&quot;: lambda t: h,
+        &quot;x&quot;: lambda t: np.array([[0, 1], [1, 0]]),
+        &quot;y&quot;: lambda t: np.array([[0, -1j], [1j, 0]]),
+        &quot;z&quot;: lambda t: np.diag([1, -1]),
+        &quot;rx&quot;: lambda t: np.array([[np.cos(t/2), -1j*np.sin(t/2)], [-1j*np.sin(t/2), np.cos(t/2)]]),
+        &quot;ry&quot;: lambda t: np.array([[np.cos(t/2), -np.sin(t/2)], [np.sin(t/2), np.cos(t/2)]]),
+        &quot;rz&quot;: lambda t: np.diag([np.exp(-0.5j*t), np.exp(0.5j*t)])}
+
+n = circuit[&quot;nQubits&quot;]
+dim = 2 ** n
+state = np.zeros(dim, complex); state[0] = 1
+for g in circuit[&quot;gates&quot;]:
+    if g[&quot;op&quot;] == &quot;measure&quot;:
+        continue                                   # probabilities are read at the end
+    if g[&quot;op&quot;] == &quot;cx&quot;:
+        c, t = g[&quot;targets&quot;]
+        U = np.zeros((dim, dim))
+        for i in range(dim):
+            j = i ^ (1 &lt;&lt; t) if (i &gt;&gt; c) &amp; 1 else i
+            U[j, i] = 1
+    else:
+        q = g[&quot;targets&quot;][0]
+        U = np.array([[1]])
+        for k in reversed(range(n)):               # kron order: qubit n-1 first
+            U = np.kron(U, mats[g[&quot;op&quot;]](g.get(&quot;theta&quot;)) if k == q else np.eye(2))
+    state = U @ state
+
+for i, p in enumerate(np.abs(state) ** 2):
+    print(f&quot;{i:0{n}b}  {p:.4f}&quot;)
+</code></pre>
+<p>Output from a real run:</p>
+<pre tabindex="0"><code class="language-text">00  0.4694
+01  0.0306
+10  0.0306
+11  0.4694
+</code></pre>
+<p>If the lab shows the same four numbers, two independent implementations agree. The lab&#39;s own exports are tested the same way against a reference.</p>
+<h2 id="limits-to-know-about">Limits to know about</h2>
+<ul>
+<li>Up to 4 qubits, with or without noise. The lab tells you when a circuit is over a limit instead of failing silently.</li>
+<li>Only the gates listed above are supported. Others (T, S, SWAP, Toffoli) can be built from them, which is a good exercise in itself.</li>
+<li>Export notes list what each format cannot express. OpenQASM export does not submit anything to hardware; running on real hardware is a separate, opt-in step with its own account and costs.</li>
+</ul>
+<h2 id="learn-while-you-build">Learn while you build</h2>
+<p>If the probabilities surprise you, the free lessons explain them: <a href="/quantum-ml/academy/qm-fundamentals-01">superposition</a> for single-qubit rotations and <a href="/quantum-ml/academy/qm-fundamentals-03">entanglement</a> for CNOT.</p>
+</div><div class="prose"><h2 id="lessons">Lessons on this topic</h2><ul><li><a href="/quantum-ml/academy/qm-fundamentals-01">Superposition: predicting what a qubit will show</a></li><li><a href="/quantum-ml/academy/qm-fundamentals-03">Entanglement: two qubits, one state</a></li></ul></div></article><nav class="doc-nav doc-nav--page" aria-label="On this page"><p class="doc-nav__title">On this page</p><ul><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#your-first-circuit-in-five-steps">Your first circuit in five steps</a></li><li><a href="#check-the-lab-s-answer-independently">Check the lab's answer independently</a></li><li><a href="#limits-to-know-about">Limits to know about</a></li><li><a href="#learn-while-you-build">Learn while you build</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul></nav></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

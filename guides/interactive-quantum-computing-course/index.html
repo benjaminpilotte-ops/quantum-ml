@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>An interactive quantum computing course: how the Academy works | Quantum ML</title>
+    <meta name="description" content="What the Quantum ML Academy teaches, how each lesson pairs a live experiment with auto-graded exercises, and what the free lessons cover." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/guides/interactive-quantum-computing-course/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="An interactive quantum computing course: how the Academy works | Quantum ML" />
+    <meta property="og:description" content="What the Quantum ML Academy teaches, how each lesson pairs a live experiment with auto-graded exercises, and what the free lessons cover." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/guides/interactive-quantum-computing-course/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="An interactive quantum computing course: how the Academy works | Quantum ML" />
+    <meta name="twitter:description" content="What the Quantum ML Academy teaches, how each lesson pairs a live experiment with auto-graded exercises, and what the free lessons cover." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"An interactive quantum computing course: how the Academy works","description":"What the Quantum ML Academy teaches, how each lesson pairs a live experiment with auto-graded exercises, and what the free lessons cover.","url":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/interactive-quantum-computing-course/","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Quantum ML","url":"https://benjaminpilotte-ops.github.io/quantum-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/"},{"@type":"ListItem","position":3,"name":"An interactive quantum computing course: how the Academy works","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/interactive-quantum-computing-course/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/ContentPage-QdiTk9nW.js">
+  </head>
+  <body>
+    <div id="app" data-route="/guides/interactive-quantum-computing-course"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/guides/interactive-quantum-computing-course"><!--$s--><section class="site-page doc"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/guides">Guides</a></li><li aria-current="page">How the Academy works</li></ol></nav><div class="doc-grid"><nav class="doc-nav doc-nav--section" aria-label="Guides"><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course" aria-current="page">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav><details class="doc-contents no-print"><summary>Contents</summary><nav class="doc-nav" aria-label="Contents"><p class="doc-nav__title">On this page</p><ul><li><a href="#each-lesson-teaches-one-skill">Each lesson teaches one skill</a></li><li><a href="#how-automatic-marking-works">How automatic marking works</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#progress-and-completion">Progress and completion</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course" aria-current="page">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav></details><article class="doc-body"><div class="prose"><h1 id="an-interactive-quantum-computing-course-how-the-academy-work">An interactive quantum computing course: how the Academy works</h1>
+<p><strong>Question this page answers:</strong> what does an interactive quantum computing course look like in practice, and how can exercises be marked automatically and fairly?</p>
+</div><div class="btn-row no-print"><a href="/quantum-ml/lab?preset=superposition-ry" class="q-btn q-btn-primary"><span class="q-btn-body"><span>Try it in the lab</span></span></a></div><div class="prose"><h2 id="each-lesson-teaches-one-skill">Each lesson teaches one skill</h2>
+<p>Every Academy lesson states one skill you will be able to use afterwards, for example &quot;predict P(1) after an RY rotation&quot; or &quot;decide whether a two-qubit state is entangled from its Bloch vectors&quot;. A lesson has four parts:</p>
+<ol>
+<li><strong>Short explanations</strong> with formulas written in plain text.</li>
+<li><strong>A live experiment</strong> in the lab, with a prediction to make before you run it.</li>
+<li><strong>At least three exercises</strong> of different kinds: a number, a multiple choice, or a circuit you build.</li>
+<li><strong>Feedback that names your mistake.</strong> &quot;You gave the amplitude, not the probability&quot; is more useful than &quot;wrong&quot;.</li>
+</ol>
+<p>Three lessons are published and free: <a href="/quantum-ml/academy/qm-fundamentals-01">superposition</a>, <a href="/quantum-ml/academy/qm-fundamentals-02">interference</a> and <a href="/quantum-ml/academy/qm-fundamentals-03">entanglement</a>. More are planned, and a lesson appears in the <a href="/quantum-ml/academy">Academy</a> only when it is finished.</p>
+<h2 id="how-automatic-marking-works">How automatic marking works</h2>
+<p><strong>Numeric answers</strong> are compared with the exact value within a stated tolerance. Common mistakes are themselves computable numbers, so they get specific feedback. This is the idea in miniature for lesson 1&#39;s first exercise:</p>
+<pre tabindex="0"><code class="language-python">import numpy as np
+
+# How an Academy numeric exercise is marked (lesson 1, &quot;P(1) after RY(pi/4)&quot;), in miniature.
+theta = np.pi / 4
+answer_spec = {&quot;value&quot;: np.sin(theta / 2) ** 2, &quot;tolerance&quot;: 0.005}
+
+# Each common mistake is itself a number we can compute, so feedback can be specific.
+common_mistakes = {
+    &quot;forgot-to-square&quot;: np.sin(theta / 2),       # amplitude instead of probability
+    &quot;gave-p0&quot;: np.cos(theta / 2) ** 2,           # probability of the other outcome
+    &quot;forgot-half-angle&quot;: np.sin(theta) ** 2,     # dropped the 1/2 inside the sine
+}
+
+def grade(answer):
+    if abs(answer - answer_spec[&quot;value&quot;]) &lt;= answer_spec[&quot;tolerance&quot;]:
+        return &quot;correct&quot;
+    for name, value in common_mistakes.items():
+        if abs(answer - value) &lt;= 0.005:
+            return name
+    return &quot;other&quot;
+
+print(f&quot;exact answer: {answer_spec[&#39;value&#39;]:.4f}&quot;)
+for sample in (0.146, 0.15, 0.383, 0.854, 0.5, 0.3):
+    print(f&quot;answer {sample:&lt;6} -&gt; {grade(sample)}&quot;)
+</code></pre>
+<p>Output from a real run:</p>
+<pre tabindex="0"><code class="language-text">exact answer: 0.1464
+answer 0.146  -&gt; correct
+answer 0.15   -&gt; correct
+answer 0.383  -&gt; forgot-to-square
+answer 0.854  -&gt; gave-p0
+answer 0.5    -&gt; forgot-half-angle
+answer 0.3    -&gt; other
+</code></pre>
+<p><strong>Circuit answers</strong> are simulated and accepted if the <em>output</em> meets the target (for example, P(1) = 0.75 within 0.02, or a Bloch vector), so any correct circuit passes, not just the one the author had in mind. Rules such as &quot;only RY allowed&quot; or &quot;at most 3 gates&quot; give their own explanations.</p>
+<p><strong>Every exercise is tested before release.</strong> Each one ships with sample correct and incorrect answers and the grade each must receive. The content validator runs those tests, re-simulates every experiment, and the circuits are cross-checked against Qiskit. An exercise whose explanation for a mistake can never be reached fails validation.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>Every visual has a text alternative, the lab works with a keyboard, results are announced to screen readers, and animations stop when your system asks for reduced motion. If the 3D view cannot start, a 2D view shows the same numbers.</p>
+<h2 id="progress-and-completion">Progress and completion</h2>
+<p>Your progress is saved in your browser, and your <a href="/quantum-ml/dashboard">dashboard</a> shows it. When you have solved every exercise in the published lessons, you can print a <strong>record of completion</strong>. It says that you completed the lessons. It is not an academic credential.</p>
+<p>Start with the <a href="/quantum-ml/lab?preset=superposition-ry">RY rotation preset</a> and <a href="/quantum-ml/academy/qm-fundamentals-01">lesson 1</a>.</p>
+</div><div class="prose"><h2 id="lessons">Lessons on this topic</h2><ul><li><a href="/quantum-ml/academy/qm-fundamentals-01">Superposition: predicting what a qubit will show</a></li><li><a href="/quantum-ml/academy/qm-fundamentals-02">Interference: making amplitudes cancel</a></li><li><a href="/quantum-ml/academy/qm-fundamentals-03">Entanglement: two qubits, one state</a></li></ul></div></article><nav class="doc-nav doc-nav--page" aria-label="On this page"><p class="doc-nav__title">On this page</p><ul><li><a href="#each-lesson-teaches-one-skill">Each lesson teaches one skill</a></li><li><a href="#how-automatic-marking-works">How automatic marking works</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#progress-and-completion">Progress and completion</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul></nav></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quantum ML simulation on a laptop: how it works and where it stops</title>
+    <meta name="description" content="How a classical computer simulates quantum machine learning circuits exactly, with a runnable NumPy simulator and the memory limits you will hit." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-ml-simulation/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="Quantum ML simulation on a laptop: how it works and where it stops" />
+    <meta property="og:description" content="How a classical computer simulates quantum machine learning circuits exactly, with a runnable NumPy simulator and the memory limits you will hit." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-ml-simulation/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quantum ML simulation on a laptop: how it works and where it stops" />
+    <meta name="twitter:description" content="How a classical computer simulates quantum machine learning circuits exactly, with a runnable NumPy simulator and the memory limits you will hit." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Quantum ML simulation on a laptop: how it works and where it stops","description":"How a classical computer simulates quantum machine learning circuits exactly, with a runnable NumPy simulator and the memory limits you will hit.","url":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-ml-simulation/","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Quantum ML","url":"https://benjaminpilotte-ops.github.io/quantum-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/"},{"@type":"ListItem","position":3,"name":"Quantum ML simulation on a laptop: how it works and where it stops","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-ml-simulation/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/ContentPage-QdiTk9nW.js">
+  </head>
+  <body>
+    <div id="app" data-route="/guides/quantum-ml-simulation"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/guides/quantum-ml-simulation"><!--$s--><section class="site-page doc"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/guides">Guides</a></li><li aria-current="page">How simulation works</li></ol></nav><div class="doc-grid"><nav class="doc-nav doc-nav--section" aria-label="Guides"><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation" aria-current="page">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav><details class="doc-contents no-print"><summary>Contents</summary><nav class="doc-nav" aria-label="Contents"><p class="doc-nav__title">On this page</p><ul><li><a href="#the-short-answer">The short answer</a></li><li><a href="#a-complete-simulator-you-can-run">A complete simulator you can run</a></li><li><a href="#what-simulation-is-good-for-and-what-it-is-not">What simulation is good for, and what it is not</a></li><li><a href="#practical-limits">Practical limits</a></li><li><a href="#try-it">Try it</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation" aria-current="page">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav></details><article class="doc-body"><div class="prose"><h1 id="quantum-ml-simulation-on-a-laptop-how-it-works-and-where-it-">Quantum ML simulation on a laptop: how it works and where it stops</h1>
+<p><strong>Question this page answers:</strong> how can an ordinary computer run quantum machine learning models, and at what size does that stop being practical?</p>
+</div><div class="btn-row no-print"><a href="/quantum-ml/lab?preset=circle-classifier" class="q-btn q-btn-primary"><span class="q-btn-body"><span>Try it in the lab</span></span></a></div><div class="prose"><h2 id="the-short-answer">The short answer</h2>
+<p>A quantum circuit on <em>n</em> qubits is described by 2ⁿ complex numbers (amplitudes). Each gate is a small matrix applied to those numbers. A simulator stores the amplitudes in memory and applies the gates one by one. Nothing about this needs quantum hardware, and for small <em>n</em> it is exact: the probabilities it prints are the ones ideal hardware would approach after infinitely many shots.</p>
+<p>The catch is the 2ⁿ. Every extra qubit doubles the memory and the work. Two qubits, the size of the classifier in the <a href="/quantum-ml/lab?preset=circle-classifier">lab</a>, need four numbers. Thirty-four qubits need about 256 GiB.</p>
+<h2 id="a-complete-simulator-you-can-run">A complete simulator you can run</h2>
+<p>The script below simulates the lab&#39;s gate set with NumPy only. It uses the same qubit order as the lab and Qiskit: qubit 0 is the rightmost digit of each bitstring.</p>
+<pre tabindex="0"><code class="language-python">import numpy as np
+
+# A small but complete state-vector simulator for the lab&#39;s gate set.
+# Qubit 0 is the least significant bit, as in Qiskit and the lab.
+H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+X = np.array([[0, 1], [1, 0]])
+def RY(t): return np.array([[np.cos(t / 2), -np.sin(t / 2)], [np.sin(t / 2), np.cos(t / 2)]])
+def RZ(t): return np.diag([np.exp(-0.5j * t), np.exp(0.5j * t)])
+
+def apply_1q(state, gate, q, n):
+    psi = state.reshape([2] * n)                  # axis 0 is qubit n-1, axis n-1 is qubit 0
+    psi = np.tensordot(gate, psi, axes=([1], [n - 1 - q]))
+    return np.moveaxis(psi, 0, n - 1 - q).reshape(-1)
+
+def apply_cx(state, control, target, n):
+    i = np.arange(2 ** n)
+    src = np.where((i &gt;&gt; control) &amp; 1, i ^ (1 &lt;&lt; target), i)   # flip target where control is 1
+    return state[src]
+
+def run(n, gates):
+    state = np.zeros(2 ** n, complex); state[0] = 1
+    for g in gates:
+        if isinstance(g[0], str): state = apply_cx(state, g[1], g[2], n)
+        else: state = apply_1q(state, g[0], g[1], n)
+    return np.abs(state) ** 2
+
+def show(n, probs):
+    return &quot;  &quot;.join(f&quot;{i:0{n}b}:{p:.3f}&quot; for i, p in enumerate(probs) if p &gt; 1e-12)
+
+print(&quot;Bell pair      &quot;, show(2, run(2, [(H, 0), (&quot;cx&quot;, 0, 1)])))
+print(&quot;GHZ, 3 qubits  &quot;, show(3, run(3, [(H, 0), (&quot;cx&quot;, 0, 1), (&quot;cx&quot;, 1, 2)])))
+print(&quot;RY(pi/3)       &quot;, show(1, run(1, [(RY(np.pi / 3), 0)])))
+print(&quot;H RZ(pi/2) H   &quot;, show(1, run(1, [(H, 0), (RZ(np.pi / 2), 0), (H, 0)])))
+print(&quot;X on qubit 1   &quot;, show(2, run(2, [(X, 1)])))
+for n in (10, 20, 28, 34):
+    size, unit = 16 * 2 ** n, 0                    # one complex128 amplitude = 16 bytes
+    while size &gt;= 1024: size, unit = size / 1024, unit + 1
+    print(f&quot;state vector for {n} qubits: {size:g} {[&#39;B&#39;, &#39;KiB&#39;, &#39;MiB&#39;, &#39;GiB&#39;, &#39;TiB&#39;][unit]}&quot;)
+</code></pre>
+<p>Output from a real run (Python 3.13, NumPy 2.5):</p>
+<pre tabindex="0"><code class="language-text">Bell pair       00:0.500  11:0.500
+GHZ, 3 qubits   000:0.500  111:0.500
+RY(pi/3)        0:0.750  1:0.250
+H RZ(pi/2) H    0:0.500  1:0.500
+X on qubit 1    10:1.000
+state vector for 10 qubits: 16 KiB
+state vector for 20 qubits: 16 MiB
+state vector for 28 qubits: 4 GiB
+state vector for 34 qubits: 256 GiB
+</code></pre>
+<p>The Bell pair and GHZ results match the <a href="/quantum-ml/academy/qm-fundamentals-03">entanglement lesson</a>, and RY(π/3) gives P(1) = 0.25 as in <a href="/quantum-ml/academy/qm-fundamentals-01">lesson 1</a>.</p>
+<h2 id="what-simulation-is-good-for-and-what-it-is-not">What simulation is good for, and what it is not</h2>
+<ul>
+<li><strong>Good for:</strong> learning, debugging, checking a result exactly, and training small models whose gradients you can verify. Every result on this site comes from simulation, and is labelled that way.</li>
+<li><strong>Not a speed-up.</strong> Simulating a quantum circuit on a classical computer is, by construction, classical computing. A two-qubit model in a simulator gives no quantum advantage, and nothing on this site claims one.</li>
+<li><strong>Noise is optional.</strong> Real devices are noisy. The lab can add depolarising and readout noise with a density-matrix simulator for up to 4 qubits, which is how you can preview the effect of hardware errors without hardware.</li>
+</ul>
+<h2 id="practical-limits">Practical limits</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>qubits</th>
+<th>state vector (complex128)</th>
+<th>comment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>64 bytes</td>
+<td>the lab classifier; thousands of training steps per second</td>
+</tr>
+<tr>
+<td>10</td>
+<td>16 KiB</td>
+<td>trivial</td>
+</tr>
+<tr>
+<td>20</td>
+<td>16 MiB</td>
+<td>fine on any laptop</td>
+</tr>
+<tr>
+<td>28</td>
+<td>4 GiB</td>
+<td>the practical ceiling for a typical laptop</td>
+</tr>
+<tr>
+<td>34</td>
+<td>256 GiB</td>
+<td>needs a large server</td>
+</tr>
+</tbody></table></div>
+<p>Density-matrix simulation (needed for noise) squares the size: 4ⁿ numbers instead of 2ⁿ, which is why noisy simulation in the browser is capped at 4 qubits. Specialised methods (tensor networks, stabilizer simulation) can go further for particular circuits, but not for arbitrary ones.</p>
+<h2 id="try-it">Try it</h2>
+<ul>
+<li>Open the <a href="/quantum-ml/lab?preset=circle-classifier">circle classifier in the lab</a> and train it: every probability shown is computed by a simulator like the one above, running in your browser.</li>
+<li>Add a third qubit to the script and check that the probabilities still add up to 1.</li>
+<li>Work through <a href="/quantum-ml/academy/qm-fundamentals-03">entanglement</a> to see why two qubits need four amplitudes and not two times two separate ones.</li>
+</ul>
+</div><div class="prose"><h2 id="lessons">Lessons on this topic</h2><ul><li><a href="/quantum-ml/academy/qm-fundamentals-03">Entanglement: two qubits, one state</a></li></ul></div></article><nav class="doc-nav doc-nav--page" aria-label="On this page"><p class="doc-nav__title">On this page</p><ul><li><a href="#the-short-answer">The short answer</a></li><li><a href="#a-complete-simulator-you-can-run">A complete simulator you can run</a></li><li><a href="#what-simulation-is-good-for-and-what-it-is-not">What simulation is good for, and what it is not</a></li><li><a href="#practical-limits">Practical limits</a></li><li><a href="#try-it">Try it</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul></nav></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

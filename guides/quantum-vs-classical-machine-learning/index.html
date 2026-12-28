@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quantum vs classical machine learning on a small problem | Quantum ML</title>
+    <meta name="description" content="A fair, runnable comparison of a two-qubit classifier with logistic regression on the same splits and seeds, and what the numbers do and do not mean." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-vs-classical-machine-learning/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="Quantum vs classical machine learning on a small problem | Quantum ML" />
+    <meta property="og:description" content="A fair, runnable comparison of a two-qubit classifier with logistic regression on the same splits and seeds, and what the numbers do and do not mean." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-vs-classical-machine-learning/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quantum vs classical machine learning on a small problem | Quantum ML" />
+    <meta name="twitter:description" content="A fair, runnable comparison of a two-qubit classifier with logistic regression on the same splits and seeds, and what the numbers do and do not mean." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Quantum vs classical machine learning on a small problem","description":"A fair, runnable comparison of a two-qubit classifier with logistic regression on the same splits and seeds, and what the numbers do and do not mean.","url":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-vs-classical-machine-learning/","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Quantum ML","url":"https://benjaminpilotte-ops.github.io/quantum-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/"},{"@type":"ListItem","position":3,"name":"Quantum vs classical machine learning on a small problem","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-vs-classical-machine-learning/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/ContentPage-QdiTk9nW.js">
+  </head>
+  <body>
+    <div id="app" data-route="/guides/quantum-vs-classical-machine-learning"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/guides/quantum-vs-classical-machine-learning"><!--$s--><section class="site-page doc"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/guides">Guides</a></li><li aria-current="page">Quantum and classical</li></ol></nav><div class="doc-grid"><nav class="doc-nav doc-nav--section" aria-label="Guides"><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning" aria-current="page">Quantum and classical</a></li></ul></nav><details class="doc-contents no-print"><summary>Contents</summary><nav class="doc-nav" aria-label="Contents"><p class="doc-nav__title">On this page</p><ul><li><a href="#a-fair-comparison-in-one-script">A fair comparison in one script</a></li><li><a href="#what-the-numbers-say">What the numbers say</a></li><li><a href="#what-a-fuller-benchmark-adds">What a fuller benchmark adds</a></li><li><a href="#why-use-a-quantum-model-at-all-then">Why use a quantum model at all, then?</a></li><li><a href="#run-it-yourself">Run it yourself</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning" aria-current="page">Quantum and classical</a></li></ul></nav></details><article class="doc-body"><div class="prose"><h1 id="quantum-vs-classical-machine-learning-on-a-small-problem">Quantum vs classical machine learning on a small problem</h1>
+<p><strong>Question this page answers:</strong> on a small, well-understood task, does a quantum classifier beat classical machine learning?</p>
+<p><strong>Short answer: no.</strong> On the circle task below, a classical logistic regression given one sensible extra feature is at least as accurate as the two-qubit quantum classifier, and far cheaper. The quantum model clearly beats a straight line, but so does any model that can draw a curve.</p>
+</div><div class="btn-row no-print"><a href="/quantum-ml/lab?preset=classical-comparison" class="q-btn q-btn-primary"><span class="q-btn-body"><span>Try it in the lab</span></span></a></div><div class="prose"><h2 id="a-fair-comparison-in-one-script">A fair comparison in one script</h2>
+<p>Rules that make a comparison mean something:</p>
+<ul>
+<li>the <strong>same</strong> train/test split for every model, and several splits (data seeds), not one;</li>
+<li>preprocessing (here, standardising features) fitted on the <strong>training</strong> data only;</li>
+<li>nothing tuned on the test set;</li>
+<li>results reported as mean ± standard deviation across splits.</li>
+</ul>
+<p>The script compares three models on the circle dataset: logistic regression on the raw coordinates, logistic regression with the radius-squared feature x₁² + x₂², and the two-qubit data re-uploading classifier from the <a href="/quantum-ml/guides/python-quantum-classifier">Python classifier guide</a>.</p>
+<pre tabindex="0"><code class="language-python">import numpy as np
+
+def circle_data(n, seed):
+    rng = np.random.default_rng(seed)
+    x = rng.uniform(-1, 1, size=(n, 2))
+    return x, (x[:, 0] ** 2 + x[:, 1] ** 2 &lt; 2 / np.pi).astype(int)
+
+# ---- classical: logistic regression on chosen features, standardised with TRAIN statistics only
+def features(x, kind):
+    if kind == &quot;linear&quot;:
+        return x
+    return np.column_stack([x, x[:, 0] ** 2 + x[:, 1] ** 2])      # add radius squared
+
+def logistic(xtr, ytr, xte, kind, steps=3000, lr=0.5):
+    ftr, fte = features(xtr, kind), features(xte, kind)
+    mu, sd = ftr.mean(0), ftr.std(0)
+    ftr, fte = (ftr - mu) / sd, (fte - mu) / sd
+    w, b = np.zeros(ftr.shape[1]), 0.0
+    for _ in range(steps):
+        p = 1 / (1 + np.exp(-(ftr @ w + b)))
+        w -= lr * ftr.T @ (p - ytr) / len(ytr)
+        b -= lr * np.mean(p - ytr)
+    return (1 / (1 + np.exp(-(fte @ w + b))) &gt; 0.5).astype(int)
+
+# ---- quantum: 2-qubit data re-uploading classifier, exact simulation, parameter-shift gradients
+def p1(params, x, shift=None):
+    n = len(x); s = np.zeros((n, 2, 2), complex); s[:, 0, 0] = 1; g = 0
+    for layer in params:
+        for q in (0, 1):
+            w, b, r = layer[q]
+            for kind, ang in ((&quot;ry&quot;, w * x[:, q] + b), (&quot;rz&quot;, np.full(n, r))):
+                if shift and shift[0] == g: ang = ang + shift[1]
+                a = np.moveaxis(s, 2 - q, 1); a0, a1 = a[:, 0].copy(), a[:, 1].copy()
+                if kind == &quot;ry&quot;:
+                    c, sn = np.cos(ang / 2)[:, None], np.sin(ang / 2)[:, None]
+                    a[:, 0], a[:, 1] = c * a0 - sn * a1, sn * a0 + c * a1
+                else:
+                    ph = np.exp(-0.5j * ang)[:, None]; a[:, 0], a[:, 1] = a0 * ph, a1 * np.conj(ph)
+                g += 1
+        s[:, :, 1] = s[:, ::-1, 1].copy()                          # CNOT 0 -&gt; 1
+    return (np.abs(s[:, :, 1]) ** 2).sum(1)
+
+def quantum(xtr, ytr, xte, layers=3, epochs=60, lr=0.1, seed=3):
+    rng = np.random.default_rng(seed)
+    P = rng.normal(0, 1, (layers, 2, 3)); m = np.zeros_like(P); v = np.zeros_like(P)
+    for t in range(1, epochs + 1):
+        p = np.clip(p1(P, xtr), 1e-9, 1 - 1e-9); d = (p - ytr) / (p * (1 - p)) / len(ytr)
+        G = np.zeros_like(P); g = 0
+        for l in range(layers):
+            for q in (0, 1):
+                for k in (0, 2):                                    # ry gate, then rz gate
+                    dp = (p1(P, xtr, (g, np.pi / 2)) - p1(P, xtr, (g, -np.pi / 2))) / 2
+                    if k == 0: G[l, q, 0], G[l, q, 1] = np.sum(d * dp * xtr[:, q]), np.sum(d * dp)
+                    else: G[l, q, 2] = np.sum(d * dp)
+                    g += 1
+        m = 0.9 * m + 0.1 * G; v = 0.999 * v + 0.001 * G * G
+        P -= lr * (m / (1 - 0.9 ** t)) / (np.sqrt(v / (1 - 0.999 ** t)) + 1e-8)
+    return (p1(P, xte) &gt; 0.5).astype(int)
+
+results = {&quot;logistic (x1, x2)&quot;: [], &quot;logistic + radius^2&quot;: [], &quot;quantum, 3 layers&quot;: []}
+for seed in (1, 2, 3):                                              # three different data splits
+    x, y = circle_data(200, seed)
+    xtr, ytr, xte, yte = x[:140], y[:140], x[140:], y[140:]
+    results[&quot;logistic (x1, x2)&quot;].append(np.mean(logistic(xtr, ytr, xte, &quot;linear&quot;) == yte))
+    results[&quot;logistic + radius^2&quot;].append(np.mean(logistic(xtr, ytr, xte, &quot;radius2&quot;) == yte))
+    results[&quot;quantum, 3 layers&quot;].append(np.mean(quantum(xtr, ytr, xte) == yte))
+
+print(&quot;test accuracy on 60 held-out points, 3 data seeds&quot;)
+for name, accs in results.items():
+    print(f&quot;{name:22s} {&#39; &#39;.join(f&#39;{a:.3f}&#39; for a in accs)}   mean {np.mean(accs):.3f} +/- {np.std(accs, ddof=1):.3f}&quot;)
+</code></pre>
+<p>Output from a real run (about 2 seconds, Python 3.13, NumPy 2.5):</p>
+<pre tabindex="0"><code class="language-text">test accuracy on 60 held-out points, 3 data seeds
+logistic (x1, x2)      0.483 0.517 0.433   mean 0.478 +/- 0.042
+logistic + radius^2    0.983 0.983 1.000   mean 0.989 +/- 0.010
+quantum, 3 layers      0.950 0.900 0.950   mean 0.933 +/- 0.029
+</code></pre>
+<h2 id="what-the-numbers-say">What the numbers say</h2>
+<ul>
+<li><strong>Straight line ≈ coin flip</strong> (about 0.48). A circle cannot be separated by a line, so this baseline is only a sanity check.</li>
+<li><strong>Logistic regression + radius² ≈ 0.99.</strong> One hand-made feature that matches the shape of the problem solves it.</li>
+<li><strong>Quantum classifier ≈ 0.93.</strong> It learns a curved boundary on its own, which is genuinely interesting, but it does not beat the right classical feature here.</li>
+<li><strong>Uncertainty is large.</strong> Each accuracy is measured on 60 points (standard error about 0.03 near 0.93), over only three splits. Differences of a few points are within noise. Counting right answers varies in the same way as <a href="/quantum-ml/academy/qm-fundamentals-01">counting measurements</a>.</li>
+</ul>
+<h2 id="what-a-fuller-benchmark-adds">What a fuller benchmark adds</h2>
+<p>Our <a href="/quantum-ml/benchmarks">benchmark</a> extends this to polynomial features, an RBF support vector machine, a random forest and a small neural network, with tuning budgets, runtimes, hardware and versions recorded. The same principle holds throughout: compare against the strongest reasonable classical model, not the weakest.</p>
+<h2 id="why-use-a-quantum-model-at-all-then">Why use a quantum model at all, then?</h2>
+<p>To <strong>learn</strong> how quantum circuits behave as models, to <strong>prototype</strong> ideas that might matter on future hardware, and to build <strong>verified small-scale baselines</strong> for research. None of these needs a claim of quantum advantage, and none is helped by an unfair comparison. Recent careful benchmarking work reaches similar conclusions on larger sets of tasks (Bowles, Ahmed and Schuld, &quot;Better than classical? The subtle art of benchmarking quantum machine learning models&quot;, arXiv:2403.07059 (2024)).</p>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<p>Open the <a href="/quantum-ml/lab?preset=classical-comparison">comparison preset</a>: it trains the quantum model and the baselines on one shared split in your browser and shows them side by side.</p>
+</div><div class="prose"><h2 id="lessons">Lessons on this topic</h2><ul><li><a href="/quantum-ml/academy/qm-fundamentals-01">Superposition: predicting what a qubit will show</a></li></ul></div></article><nav class="doc-nav doc-nav--page" aria-label="On this page"><p class="doc-nav__title">On this page</p><ul><li><a href="#a-fair-comparison-in-one-script">A fair comparison in one script</a></li><li><a href="#what-the-numbers-say">What the numbers say</a></li><li><a href="#what-a-fuller-benchmark-adds">What a fuller benchmark adds</a></li><li><a href="#why-use-a-quantum-model-at-all-then">Why use a quantum model at all, then?</a></li><li><a href="#run-it-yourself">Run it yourself</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul></nav></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

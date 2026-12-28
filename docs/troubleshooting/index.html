@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Troubleshooting | Quantum ML</title>
+    <meta name="description" content="Fixes for common problems with the Quantum ML package and lab: Python not found, missing NumPy, skipped tests, CSV errors, WebGL and saved work." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/docs/troubleshooting/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="Troubleshooting | Quantum ML" />
+    <meta property="og:description" content="Fixes for common problems with the Quantum ML package and lab: Python not found, missing NumPy, skipped tests, CSV errors, WebGL and saved work." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/docs/troubleshooting/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Troubleshooting | Quantum ML" />
+    <meta name="twitter:description" content="Fixes for common problems with the Quantum ML package and lab: Python not found, missing NumPy, skipped tests, CSV errors, WebGL and saved work." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Troubleshooting","description":"Fixes for common problems with the Quantum ML package and lab: Python not found, missing NumPy, skipped tests, CSV errors, WebGL and saved work.","url":"https://benjaminpilotte-ops.github.io/quantum-ml/docs/troubleshooting/","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Quantum ML","url":"https://benjaminpilotte-ops.github.io/quantum-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://benjaminpilotte-ops.github.io/quantum-ml/docs/"},{"@type":"ListItem","position":3,"name":"Troubleshooting","item":"https://benjaminpilotte-ops.github.io/quantum-ml/docs/troubleshooting/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/ContentPage-QdiTk9nW.js">
+  </head>
+  <body>
+    <div id="app" data-route="/docs/troubleshooting"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/docs/troubleshooting"><!--$s--><section class="site-page doc"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li aria-current="page">Troubleshooting</li></ol></nav><div class="doc-grid"><nav class="doc-nav doc-nav--section" aria-label="Documentation"><p class="doc-nav__title">Documentation</p><ul><li><a href="/quantum-ml/docs">Overview</a></li><li><a href="/quantum-ml/docs/lab">Using the lab</a></li><li><a href="/quantum-ml/docs/installation">Installation</a></li><li><a href="/quantum-ml/docs/troubleshooting" aria-current="page">Troubleshooting</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></nav><details class="doc-contents no-print"><summary>Contents</summary><nav class="doc-nav" aria-label="Contents"><p class="doc-nav__title">On this page</p><ul><li><a href="#python-package">Python package</a></li><li><a href="#browser-lab">Browser lab</a></li></ul><p class="doc-nav__title">Documentation</p><ul><li><a href="/quantum-ml/docs">Overview</a></li><li><a href="/quantum-ml/docs/lab">Using the lab</a></li><li><a href="/quantum-ml/docs/installation">Installation</a></li><li><a href="/quantum-ml/docs/troubleshooting" aria-current="page">Troubleshooting</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></nav></details><article class="doc-body"><div class="prose"><h1 id="troubleshooting">Troubleshooting</h1>
+<p>If your problem is not here, see <a href="/quantum-ml/support">Support</a>. Include the command you ran and the full error.</p>
+</div><div class="prose"><h2 id="python-package">Python package</h2>
+<h3 id="python-is-not-recognised-windows"><code>python</code> is not recognised (Windows)</h3>
+<p>Use <code>py</code> instead: <code>py -m pip install -r requirements.txt</code>, then <code>py -m pytest -q</code>. The Python installer&#39;s &quot;Add python.exe to PATH&quot; option also fixes this.</p>
+<h3 id="modulenotfounderror-no-module-named-numpy"><code>ModuleNotFoundError: No module named &#39;numpy&#39;</code></h3>
+<p>NumPy was installed into a different Python than the one running the script. Always install with <code>python -m pip …</code> using the same <code>python</code> you run scripts with. If you created a virtual environment, activate it first (<code>source .venv/bin/activate</code> on macOS/Linux, <code>.venv\Scripts\activate</code> on Windows).</p>
+<h3 id="some-tests-say-skipped">Some tests say &quot;skipped&quot;</h3>
+<p>Expected with the core install: tests that need Qiskit are skipped when Qiskit is not installed. Install <code>requirements-full.txt</code> to run them. A test that says <strong>failed</strong> is a real problem; please report it with the output of <code>python -m pytest -q</code>.</p>
+<h3 id="installing-qiskit-fails">Installing Qiskit fails</h3>
+<p>The core package does not need Qiskit. Everything except the Qiskit cross-checks, the virtual chip and hardware export works with NumPy alone. If you need the full install, upgrade pip first (<code>python -m pip install --upgrade pip</code>) and use a Python version that current Qiskit releases support.</p>
+<h3 id="qdata-py-no-column-named"><code>qdata.py</code>: &quot;no column named …&quot;</h3>
+<p>Column names must match the first line of your CSV exactly, including capitals. The error lists the columns it found; pass those names to <code>--x</code> and <code>--label</code>.</p>
+<h3 id="qdata-py-must-have-exactly-2-different-values"><code>qdata.py</code>: &quot;must have exactly 2 different values&quot;</h3>
+<p>The label column must contain exactly two distinct values (for example <code>yes</code>/<code>no</code> or <code>0</code>/<code>1</code>). Remove or merge other classes first. Check for stray spaces or a mix such as <code>Yes</code> and <code>yes</code>.</p>
+<h3 id="qdata-py-only-n-usable-rows-need-at-least-8"><code>qdata.py</code>: &quot;only N usable rows; need at least 8&quot;</h3>
+<p>Rows with missing or non-numeric feature values are skipped. Check that both feature columns contain plain numbers (use <code>.</code> as the decimal separator).</p>
+<h3 id="ibm-no-ibm-quantum-account-is-saved-yet"><code>--ibm</code>: &quot;No IBM Quantum account is saved yet&quot;</h3>
+<p>Running on real IBM hardware needs your own IBM Quantum account, saved once on your computer as the script explains. <code>--fake</code> (offline noise model) and the default exact mode need no account.</p>
+<h2 id="browser-lab">Browser lab</h2>
+<h3 id="the-3d-view-does-not-appear">The 3D view does not appear</h3>
+<p>Your browser has WebGL turned off or unavailable. The site then draws a 2D view with the same numbers, so nothing is lost.</p>
+<h3 id="my-saved-work-disappeared">My saved work disappeared</h3>
+<p>Work is saved in your browser&#39;s local storage. Closing a private window, clearing the site data or changing to another browser means you no longer see it. The <a href="/quantum-ml/dashboard">dashboard</a> can export everything as a file, which is a good habit before you clear anything.</p>
+<h3 id="my-csv-was-rejected">My CSV was rejected</h3>
+<p>The lab lists each problem by row: a missing value, text where a number belongs, a third label value, or a file over the limits (5,000 rows, 1 MB). Fix those rows, or download the sample file in the lab and compare. The format is described in <a href="/quantum-ml/docs/lab#your-own-csv">Using the lab</a>.</p>
+<h3 id="training-is-slow-or-i-want-to-stop-it">Training is slow or I want to stop it</h3>
+<p>Training runs in a background worker with a progress bar and a <strong>Cancel</strong> button. Fewer epochs, fewer layers or a smaller dataset reduce the time; the lab shows a resource estimate before you start.</p>
+</div></article><nav class="doc-nav doc-nav--page" aria-label="On this page"><p class="doc-nav__title">On this page</p><ul><li><a href="#python-package">Python package</a></li><li><a href="#browser-lab">Browser lab</a></li></ul></nav></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

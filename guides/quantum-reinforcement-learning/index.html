@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quantum reinforcement learning: a circuit as a policy | Quantum ML</title>
+    <meta name="description" content="How a quantum circuit can choose actions by measurement, trained with REINFORCE and parameter-shift gradients, with honest baselines and limits." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-reinforcement-learning/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="Quantum reinforcement learning: a circuit as a policy | Quantum ML" />
+    <meta property="og:description" content="How a quantum circuit can choose actions by measurement, trained with REINFORCE and parameter-shift gradients, with honest baselines and limits." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-reinforcement-learning/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quantum reinforcement learning: a circuit as a policy | Quantum ML" />
+    <meta name="twitter:description" content="How a quantum circuit can choose actions by measurement, trained with REINFORCE and parameter-shift gradients, with honest baselines and limits." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Quantum reinforcement learning: a circuit as a policy","description":"How a quantum circuit can choose actions by measurement, trained with REINFORCE and parameter-shift gradients, with honest baselines and limits.","url":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-reinforcement-learning/","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Quantum ML","url":"https://benjaminpilotte-ops.github.io/quantum-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/"},{"@type":"ListItem","position":3,"name":"Quantum reinforcement learning: a circuit as a policy","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-reinforcement-learning/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/ContentPage-QdiTk9nW.js">
+  </head>
+  <body>
+    <div id="app" data-route="/guides/quantum-reinforcement-learning"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/guides/quantum-reinforcement-learning"><!--$s--><section class="site-page doc"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/guides">Guides</a></li><li aria-current="page">Reinforcement learning</li></ol></nav><div class="doc-grid"><nav class="doc-nav doc-nav--section" aria-label="Guides"><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning" aria-current="page">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav><details class="doc-contents no-print"><summary>Contents</summary><nav class="doc-nav" aria-label="Contents"><p class="doc-nav__title">On this page</p><ul><li><a href="#the-idea-measurement-picks-the-action">The idea: measurement picks the action</a></li><li><a href="#training-with-policy-gradients">Training with policy gradients</a></li><li><a href="#a-complete-example-a-five-cell-corridor">A complete example: a five-cell corridor</a></li><li><a href="#what-this-does-and-does-not-show">What this does and does not show</a></li><li><a href="#try-it-in-the-lab">Try it in the lab</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning" aria-current="page">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav></details><article class="doc-body"><div class="prose"><h1 id="quantum-reinforcement-learning-a-circuit-as-a-policy">Quantum reinforcement learning: a circuit as a policy</h1>
+<p><strong>Question this page answers:</strong> how can a quantum circuit act as a reinforcement-learning agent, and what does that buy you?</p>
+</div><div class="btn-row no-print"><a href="/quantum-ml/lab?preset=maze-4x4" class="q-btn q-btn-primary"><span class="q-btn-body"><span>Try it in the lab</span></span></a></div><div class="prose"><h2 id="the-idea-measurement-picks-the-action">The idea: measurement picks the action</h2>
+<p>In reinforcement learning an agent sees a state, takes an action, and receives rewards; it learns a <strong>policy</strong>, a probability for each action in each state. A quantum circuit produces exactly that kind of object: measure it, and each outcome has a probability. So:</p>
+<ul>
+<li>encode the state (for example, the agent&#39;s position) into rotation angles;</li>
+<li>measure; map each outcome to an action. With two qubits there are four outcomes, which is why the <a href="/quantum-ml/lab?preset=maze-4x4">maze agent</a> uses 00 = up, 01 = right, 10 = down, 11 = left;</li>
+<li>train the angles so that good actions become likely.</li>
+</ul>
+<p>Each decision is a real sample from the circuit&#39;s probabilities, so the agent can still &quot;slip&quot; even after training. That is why you judge it over many episodes and never by one. The lesson on <a href="/quantum-ml/academy/qm-fundamentals-01">superposition</a> explains where those probabilities come from.</p>
+<h2 id="training-with-policy-gradients">Training with policy gradients</h2>
+<p>The standard method is REINFORCE: after an episode, nudge each parameter in the direction that makes the actions taken more likely, scaled by the reward. The derivative of an action probability comes from the parameter-shift rule, the same two-evaluation recipe used for <a href="/quantum-ml/guides/quantum-neural-networks">quantum neural networks</a>.</p>
+<h2 id="a-complete-example-a-five-cell-corridor">A complete example: a five-cell corridor</h2>
+<p>The smallest useful case: one qubit per cell decides left or right. Cell 0 is a pit, cell 4 the goal, the agent starts in cell 1. A random policy reaches the goal about a quarter of the time (a classic gambler&#39;s-ruin result).</p>
+<pre tabindex="0"><code class="language-python">import numpy as np
+
+# Corridor: cells 0..4. Start in cell 1. Cell 0 is a pit (reward -1), cell 4 the goal (+1).
+# The policy in cell s is one qubit: RY(theta[s]) then measure. Outcome 1 = move right, 0 = left.
+START, PIT, GOAL, MAX_STEPS = 1, 0, 4, 12
+
+def p_right(t):                       # probability of measuring 1 after RY(t) on |0&gt;
+    return np.sin(t / 2) ** 2
+
+def dp_right(t):                      # parameter-shift rule: two shifted circuit evaluations
+    return (p_right(t + np.pi / 2) - p_right(t - np.pi / 2)) / 2
+
+def episode(theta, rng):
+    s, visited = START, []
+    for _ in range(MAX_STEPS):
+        right = rng.random() &lt; p_right(theta[s])          # simulated measurement
+        visited.append((s, right))
+        s += 1 if right else -1
+        if s in (PIT, GOAL):
+            return (1.0 if s == GOAL else -1.0), visited
+    return 0.0, visited
+
+def success_rate(theta, episodes, seed):
+    rng = np.random.default_rng(seed)
+    return np.mean([episode(theta, rng)[0] == 1.0 for _ in range(episodes)])
+
+rng = np.random.default_rng(0)
+theta = np.full(5, np.pi / 2)                             # start as a fair coin in every cell
+print(f&quot;random policy success: {success_rate(theta, 2000, seed=1):.3f}&quot;)
+for it in range(1, 201):                                  # REINFORCE
+    reward, visited = episode(theta, rng)
+    for s, right in visited:
+        p = p_right(theta[s])
+        dlogp = dp_right(theta[s]) / p if right else -dp_right(theta[s]) / (1 - p)
+        theta[s] += 0.05 * reward * dlogp
+    theta = np.clip(theta, 0.05, np.pi - 0.05)            # keep probabilities away from 0 and 1
+    if it in (10, 40, 200):
+        print(f&quot;after {it:3d} episodes: success {success_rate(theta, 2000, seed=1):.3f}&quot;)
+print(&quot;P(right) per cell 1-3:&quot;, np.round(p_right(theta[1:4]), 3))
+</code></pre>
+<p>Output from a real run:</p>
+<pre tabindex="0"><code class="language-text">random policy success: 0.240
+after  10 episodes: success 0.490
+after  40 episodes: success 0.916
+after 200 episodes: success 1.000
+P(right) per cell 1-3: [0.999 0.958 0.953]
+</code></pre>
+<h2 id="what-this-does-and-does-not-show">What this does and does not show</h2>
+<ul>
+<li><strong>It shows the mechanism</strong>: measurement as action selection, gradients from shifted circuits, learning against a random baseline.</li>
+<li><strong>It does not show an advantage.</strong> A table with one probability per cell solves this corridor just as well, so a classical agent belongs next to it in any fair comparison. On tasks this small, the quantum policy is a classically simulated model with a particular shape.</li>
+<li><strong>Reward design matters more than the circuit.</strong> In a 6×6 maze with pits, a published softmax policy setup (Jerbi et al., &quot;Parametrized quantum policies for reinforcement learning&quot;, NeurIPS 2021, arXiv:2103.05577) learned to stall against a wall: never moving scored better than risking a pit. With a count-based novelty bonus, 5 of 12 trained agents learned the maze, and 10 of 12 with six layers and longer training.</li>
+</ul>
+<h2 id="try-it-in-the-lab">Try it in the lab</h2>
+<p>Open the <a href="/quantum-ml/lab?preset=maze-4x4">4×4 maze</a>, open Run Benchmark to see how often random moves succeed, then train an agent of your own and compare. The 6×6 maze is a separate, harder task; results from one should never be quoted for the other.</p>
+</div><div class="prose"><h2 id="lessons">Lessons on this topic</h2><ul><li><a href="/quantum-ml/academy/qm-fundamentals-01">Superposition: predicting what a qubit will show</a></li></ul></div></article><nav class="doc-nav doc-nav--page" aria-label="On this page"><p class="doc-nav__title">On this page</p><ul><li><a href="#the-idea-measurement-picks-the-action">The idea: measurement picks the action</a></li><li><a href="#training-with-policy-gradients">Training with policy gradients</a></li><li><a href="#a-complete-example-a-five-cell-corridor">A complete example: a five-cell corridor</a></li><li><a href="#what-this-does-and-does-not-show">What this does and does not show</a></li><li><a href="#try-it-in-the-lab">Try it in the lab</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul></nav></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

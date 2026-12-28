@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A quantum classifier in plain Python and NumPy | Quantum ML</title>
+    <meta name="description" content="Write and train a two-qubit data re-uploading classifier in NumPy with exact parameter-shift gradients, then check it against a trivial baseline." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/guides/python-quantum-classifier/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="A quantum classifier in plain Python and NumPy | Quantum ML" />
+    <meta property="og:description" content="Write and train a two-qubit data re-uploading classifier in NumPy with exact parameter-shift gradients, then check it against a trivial baseline." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/guides/python-quantum-classifier/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A quantum classifier in plain Python and NumPy | Quantum ML" />
+    <meta name="twitter:description" content="Write and train a two-qubit data re-uploading classifier in NumPy with exact parameter-shift gradients, then check it against a trivial baseline." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A quantum classifier in plain Python and NumPy","description":"Write and train a two-qubit data re-uploading classifier in NumPy with exact parameter-shift gradients, then check it against a trivial baseline.","url":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/python-quantum-classifier/","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Quantum ML","url":"https://benjaminpilotte-ops.github.io/quantum-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/"},{"@type":"ListItem","position":3,"name":"A quantum classifier in plain Python and NumPy","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/python-quantum-classifier/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/ContentPage-QdiTk9nW.js">
+  </head>
+  <body>
+    <div id="app" data-route="/guides/python-quantum-classifier"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/guides/python-quantum-classifier"><!--$s--><section class="site-page doc"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/guides">Guides</a></li><li aria-current="page">A classifier in Python</li></ol></nav><div class="doc-grid"><nav class="doc-nav doc-nav--section" aria-label="Guides"><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier" aria-current="page">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav><details class="doc-contents no-print"><summary>Contents</summary><nav class="doc-nav" aria-label="Contents"><p class="doc-nav__title">On this page</p><ul><li><a href="#the-model">The model</a></li><li><a href="#exact-gradients-with-the-parameter-shift-rule">Exact gradients with the parameter-shift rule</a></li><li><a href="#the-full-script">The full script</a></li><li><a href="#reading-that-result-honestly">Reading that result honestly</a></li><li><a href="#things-to-try">Things to try</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier" aria-current="page">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav></details><article class="doc-body"><div class="prose"><h1 id="a-quantum-classifier-in-plain-python-and-numpy">A quantum classifier in plain Python and NumPy</h1>
+<p><strong>Question this page answers:</strong> how do you write, train and honestly evaluate a quantum classifier in Python, with no quantum SDK?</p>
+</div><div class="btn-row no-print"><a href="/quantum-ml/lab?preset=circle-classifier" class="q-btn q-btn-primary"><span class="q-btn-body"><span>Try it in the lab</span></span></a></div><div class="prose"><h2 id="the-model">The model</h2>
+<p>The classifier has two qubits, one per input feature. Each layer does, for each qubit <em>q</em>:</p>
+<ol>
+<li><strong>RY(w·x_q + b)</strong>: rotate by an angle that depends on the input (this is the &quot;data re-uploading&quot; idea: the input is fed in again in every layer);</li>
+<li><strong>RZ(r)</strong>: a trainable phase;</li>
+</ol>
+<p>then a <strong>CNOT</strong> from qubit 0 to qubit 1 so the two inputs can interact. The prediction is the probability that qubit 0 reads 1. With three layers there are 18 trainable numbers. This is the same circuit family the <a href="/quantum-ml/lab?preset=circle-classifier">lab</a> trains in your browser, after Pérez-Salinas et al., &quot;Data re-uploading for a universal quantum classifier&quot;, <em>Quantum</em> 4, 226 (2020).</p>
+<h2 id="exact-gradients-with-the-parameter-shift-rule">Exact gradients with the parameter-shift rule</h2>
+<p>For a rotation gate, the derivative of the output with respect to its angle is exactly
+(f(angle + π/2) − f(angle − π/2)) / 2. No finite-difference step size is involved, and the same two-evaluation recipe works on real hardware, where you cannot differentiate the device. The chain rule then gives the derivative with respect to w (multiply by x_q) and b (multiply by 1). The <a href="/quantum-ml/guides/quantum-neural-networks">quantum neural networks guide</a> checks this rule numerically.</p>
+<h2 id="the-full-script">The full script</h2>
+<p>Runs in under a second on a laptop. The simulator is batched: it evolves all training points at once.</p>
+<pre tabindex="0"><code class="language-python">import numpy as np
+
+# --- data: points in [-1, 1]^2, label 1 inside the circle of radius sqrt(2/pi) (half the area)
+def circle_data(n, seed):
+    rng = np.random.default_rng(seed)
+    x = rng.uniform(-1, 1, size=(n, 2))
+    y = (x[:, 0] ** 2 + x[:, 1] ** 2 &lt; 2 / np.pi).astype(int)
+    return x, y
+
+# --- batched two-qubit simulator: state[k] has shape (2, 2) indexed [q1, q0]
+def ry(state, q, theta):
+    c, s = np.cos(theta / 2)[:, None], np.sin(theta / 2)[:, None]
+    a = np.moveaxis(state, 2 - q, 1)            # bring qubit q to axis 1
+    a0, a1 = a[:, 0].copy(), a[:, 1].copy()
+    a[:, 0], a[:, 1] = c * a0 - s * a1, s * a0 + c * a1
+    return state
+
+def rz(state, q, theta):
+    ph = np.exp(-0.5j * theta)[:, None]
+    a = np.moveaxis(state, 2 - q, 1)
+    a[:, 0] *= ph
+    a[:, 1] *= np.conj(ph)
+    return state
+
+def cx01(state):                                 # control qubit 0, target qubit 1
+    state[:, :, 1] = state[:, ::-1, 1].copy()
+    return state
+
+def p_class1(params, x, shift=None):
+    &quot;&quot;&quot;P(qubit 0 = 1). params[layer][qubit] = (w, b, r). shift=(gate_index, delta) for parameter-shift.&quot;&quot;&quot;
+    n = len(x)
+    state = np.zeros((n, 2, 2), complex)
+    state[:, 0, 0] = 1
+    g = 0
+    for layer in params:
+        for q in (0, 1):
+            w, b, r = layer[q]
+            angle = w * x[:, q] + b
+            if shift and shift[0] == g: angle = angle + shift[1]
+            ry(state, q, angle); g += 1
+            angle = np.full(n, r)
+            if shift and shift[0] == g: angle = angle + shift[1]
+            rz(state, q, angle); g += 1
+        cx01(state)
+    return (np.abs(state[:, :, 1]) ** 2).sum(axis=1)
+
+def gradients(params, x, y):
+    p = np.clip(p_class1(params, x), 1e-9, 1 - 1e-9)
+    dloss_dp = (p - y) / (p * (1 - p)) / len(x)            # binary cross-entropy
+    grad = np.zeros_like(params)
+    g = 0
+    for l in range(params.shape[0]):
+        for q in (0, 1):
+            for kind in (&quot;ry&quot;, &quot;rz&quot;):
+                dp = (p_class1(params, x, (g, np.pi / 2)) - p_class1(params, x, (g, -np.pi / 2))) / 2
+                if kind == &quot;ry&quot;:
+                    grad[l, q, 0] = np.sum(dloss_dp * dp * x[:, q])   # d angle / d w = x_q
+                    grad[l, q, 1] = np.sum(dloss_dp * dp)             # d angle / d b = 1
+                else:
+                    grad[l, q, 2] = np.sum(dloss_dp * dp)
+                g += 1
+    return grad
+
+def train(x, y, layers=2, epochs=60, lr=0.1, seed=0):
+    rng = np.random.default_rng(seed)
+    params = rng.normal(0, 1, size=(layers, 2, 3))
+    m, v = np.zeros_like(params), np.zeros_like(params)
+    for t in range(1, epochs + 1):                          # Adam
+        g = gradients(params, x, y)
+        m = 0.9 * m + 0.1 * g
+        v = 0.999 * v + 0.001 * g * g
+        params -= lr * (m / (1 - 0.9 ** t)) / (np.sqrt(v / (1 - 0.999 ** t)) + 1e-8)
+    return params
+
+def accuracy(params, x, y):
+    return np.mean((p_class1(params, x) &gt; 0.5) == y)
+
+x, y = circle_data(200, seed=1)
+xtr, ytr, xte, yte = x[:140], y[:140], x[140:], y[140:]
+params = train(xtr, ytr, layers=3, epochs=60, lr=0.1, seed=3)
+print(f&quot;quantum classifier  train {accuracy(params, xtr, ytr):.3f}  test {accuracy(params, xte, yte):.3f}&quot;)
+print(f&quot;majority class      test {max(yte.mean(), 1 - yte.mean()):.3f}&quot;)
+</code></pre>
+<p>Output from a real run (Python 3.13, NumPy 2.5):</p>
+<pre tabindex="0"><code class="language-text">quantum classifier  train 0.900  test 0.950
+majority class      test 0.517
+</code></pre>
+<h2 id="reading-that-result-honestly">Reading that result honestly</h2>
+<ul>
+<li><strong>60 test points is a small test set.</strong> The standard error of an accuracy near 0.95 on 60 points is about 0.03, so this run is consistent with anything from roughly 0.89 to 1.0.</li>
+<li><strong>One seed is one sample.</strong> Different initialisation seeds and different data splits give different numbers. Report the spread over several, as the <a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">comparison guide</a> does.</li>
+<li><strong>Beating the majority class is the minimum bar, not the goal.</strong> A logistic regression given the feature x₁² + x₂² solves this circle task almost perfectly. A quantum model beating a straight line is not evidence of quantum advantage; the circle is simply not linearly separable.</li>
+</ul>
+<h2 id="things-to-try">Things to try</h2>
+<ol>
+<li>Change <code>layers=3</code> to 1 and rerun. One layer cannot bend the boundary enough to follow the circle.</li>
+<li>Replace the circle with XOR labels: <code>y = (x[:, 0] * x[:, 1] &gt; 0).astype(int)</code>.</li>
+<li>Open the <a href="/quantum-ml/lab?preset=circle-classifier">circle classifier preset</a>, find a point the model gets wrong, and retrain.</li>
+</ol>
+<p>The free lessons cover the building blocks: <a href="/quantum-ml/academy/qm-fundamentals-03">entanglement</a> explains what the CNOT contributes.</p>
+</div><div class="prose"><h2 id="lessons">Lessons on this topic</h2><ul><li><a href="/quantum-ml/academy/qm-fundamentals-03">Entanglement: two qubits, one state</a></li></ul></div></article><nav class="doc-nav doc-nav--page" aria-label="On this page"><p class="doc-nav__title">On this page</p><ul><li><a href="#the-model">The model</a></li><li><a href="#exact-gradients-with-the-parameter-shift-rule">Exact gradients with the parameter-shift rule</a></li><li><a href="#the-full-script">The full script</a></li><li><a href="#reading-that-result-honestly">Reading that result honestly</a></li><li><a href="#things-to-try">Things to try</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul></nav></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

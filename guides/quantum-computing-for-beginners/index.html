@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quantum computing for beginners: the four ideas that matter | Quantum ML</title>
+    <meta name="description" content="Amplitudes, measurement, interference and entanglement explained with a short NumPy script and three free interactive lessons. No physics degree needed." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-computing-for-beginners/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="Quantum computing for beginners: the four ideas that matter | Quantum ML" />
+    <meta property="og:description" content="Amplitudes, measurement, interference and entanglement explained with a short NumPy script and three free interactive lessons. No physics degree needed." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-computing-for-beginners/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quantum computing for beginners: the four ideas that matter | Quantum ML" />
+    <meta name="twitter:description" content="Amplitudes, measurement, interference and entanglement explained with a short NumPy script and three free interactive lessons. No physics degree needed." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Quantum computing for beginners: the four ideas that matter","description":"Amplitudes, measurement, interference and entanglement explained with a short NumPy script and three free interactive lessons. No physics degree needed.","url":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-computing-for-beginners/","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Quantum ML","url":"https://benjaminpilotte-ops.github.io/quantum-ml/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/"},{"@type":"ListItem","position":3,"name":"Quantum computing for beginners: the four ideas that matter","item":"https://benjaminpilotte-ops.github.io/quantum-ml/guides/quantum-computing-for-beginners/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/ContentPage-QdiTk9nW.js">
+  </head>
+  <body>
+    <div id="app" data-route="/guides/quantum-computing-for-beginners"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/guides/quantum-computing-for-beginners"><!--$s--><section class="site-page doc"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/guides">Guides</a></li><li aria-current="page">For beginners</li></ol></nav><div class="doc-grid"><nav class="doc-nav doc-nav--section" aria-label="Guides"><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners" aria-current="page">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav><details class="doc-contents no-print"><summary>Contents</summary><nav class="doc-nav" aria-label="Contents"><p class="doc-nav__title">On this page</p><ul><li><a href="#1-amplitudes-not-probabilities">1. Amplitudes, not probabilities</a></li><li><a href="#2-measurement-gives-one-outcome-at-a-time">2. Measurement gives one outcome at a time</a></li><li><a href="#3-interference-amplitudes-can-cancel">3. Interference: amplitudes can cancel</a></li><li><a href="#4-entanglement-states-that-belong-to-a-pair">4. Entanglement: states that belong to a pair</a></li><li><a href="#see-ideas-1-to-3-in-twelve-lines">See ideas 1 to 3 in twelve lines</a></li><li><a href="#what-quantum-computers-are-and-are-not-good-for">What quantum computers are, and are not, good for</a></li><li><a href="#where-to-go-next">Where to go next</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul><p class="doc-nav__title">Guides</p><ul><li><a href="/quantum-ml/guides">All guides</a></li><li><a href="/quantum-ml/guides/quantum-computing-for-beginners" aria-current="page">For beginners</a></li><li><a href="/quantum-ml/guides/interactive-quantum-computing-course">How the Academy works</a></li><li><a href="/quantum-ml/guides/free-quantum-circuit-builder">Build a circuit</a></li><li><a href="/quantum-ml/guides/quantum-ml-simulation">How simulation works</a></li><li><a href="/quantum-ml/guides/python-quantum-classifier">A classifier in Python</a></li><li><a href="/quantum-ml/guides/quantum-neural-networks">Quantum neural networks</a></li><li><a href="/quantum-ml/guides/quantum-reinforcement-learning">Reinforcement learning</a></li><li><a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">Quantum and classical</a></li></ul></nav></details><article class="doc-body"><div class="prose"><h1 id="quantum-computing-for-beginners-the-four-ideas-that-matter">Quantum computing for beginners: the four ideas that matter</h1>
+<p><strong>Question this page answers:</strong> what is the smallest set of ideas you need before the rest of quantum computing starts to make sense?</p>
+<p>You need some Python and school algebra. You do not need physics. Four ideas carry most of the weight.</p>
+</div><div class="btn-row no-print"><a href="/quantum-ml/lab?preset=interference-hzh" class="q-btn q-btn-primary"><span class="q-btn-body"><span>Try it in the lab</span></span></a></div><div class="prose"><h2 id="1-amplitudes-not-probabilities">1. Amplitudes, not probabilities</h2>
+<p>A qubit&#39;s state is two numbers called amplitudes. The probability of each measurement outcome is the square of the size of its amplitude. A state with two non-zero amplitudes is a superposition. That word does not mean the qubit is secretly 0 or 1; <a href="/quantum-ml/academy/qm-fundamentals-01">lesson 1</a> shows an experiment that rules that out.</p>
+<h2 id="2-measurement-gives-one-outcome-at-a-time">2. Measurement gives one outcome at a time</h2>
+<p>You never read amplitudes directly. Each run of a circuit (a shot) gives one result, 0 or 1, at random with those probabilities. To estimate a probability you repeat the circuit and count, and the estimate has a statistical error that shrinks with the square root of the number of shots.</p>
+<h2 id="3-interference-amplitudes-can-cancel">3. Interference: amplitudes can cancel</h2>
+<p>Gates multiply amplitudes by matrices. Because amplitudes can be negative (or complex), two routes to the same outcome can cancel. That is the difference from a coin, and it is what every quantum algorithm relies on. See it in <a href="/quantum-ml/academy/qm-fundamentals-02">lesson 2</a> or in the <a href="/quantum-ml/lab?preset=interference-hzh">interference preset</a>.</p>
+<h2 id="4-entanglement-states-that-belong-to-a-pair">4. Entanglement: states that belong to a pair</h2>
+<p>Two qubits can be in a state that cannot be split into a state for each. Their outcomes are then correlated in a way no shared list of answers can reproduce. <a href="/quantum-ml/academy/qm-fundamentals-03">Lesson 3</a> builds one with two gates.</p>
+<h2 id="see-ideas-1-to-3-in-twelve-lines">See ideas 1 to 3 in twelve lines</h2>
+<p>This script simulates a qubit after one Hadamard gate and after two, with a fixed random seed so the counts are reproducible, and compares it with a coin.</p>
+<pre tabindex="0"><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(seed=42)           # fixed seed: you will get the same counts
+
+# One qubit after a Hadamard gate: amplitudes (1/sqrt2, 1/sqrt2) -&gt; probabilities (0.5, 0.5)
+amplitudes = np.array([1, 1]) / np.sqrt(2)
+probs = np.abs(amplitudes) ** 2
+shots = rng.choice([0, 1], size=1000, p=probs)
+print(&quot;after H, 1000 shots:        zeros =&quot;, np.sum(shots == 0), &quot; ones =&quot;, np.sum(shots == 1))
+
+# Apply H a second time. Amplitudes are multiplied by the H matrix, not probabilities.
+H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+amplitudes = H @ amplitudes
+probs = np.abs(amplitudes) ** 2
+shots = rng.choice([0, 1], size=1000, p=probs)
+print(&quot;after H then H, 1000 shots: zeros =&quot;, np.sum(shots == 0), &quot; ones =&quot;, np.sum(shots == 1))
+
+# A classical coin flipped twice stays 50/50: probabilities multiply by a stochastic matrix.
+coin = np.array([[0.5, 0.5], [0.5, 0.5]])
+print(&quot;coin flipped twice, probabilities:&quot;, coin @ (coin @ np.array([1.0, 0.0])))
+</code></pre>
+<p>Output from a real run with NumPy 2.5. The seed fixes the counts; NumPy does not promise identical random streams across versions, so another version may print slightly different counts for the first line.</p>
+<pre tabindex="0"><code class="language-text">after H, 1000 shots:        zeros = 503  ones = 497
+after H then H, 1000 shots: zeros = 1000  ones = 0
+coin flipped twice, probabilities: [0.5 0.5]
+</code></pre>
+<p>One Hadamard looks like a coin. Two Hadamards never give 1, because the two paths to 1 have amplitudes +½ and −½. A coin flipped twice stays at 50/50, because probabilities cannot cancel.</p>
+<h2 id="what-quantum-computers-are-and-are-not-good-for">What quantum computers are, and are not, good for</h2>
+<p>Today&#39;s devices are small and noisy. They are research instruments, not faster laptops. Some problems (simulating molecules and materials, certain structured mathematical problems) have strong theoretical reasons to expect a quantum speed-up on large, error-corrected machines. For everyday machine learning on small datasets there is no demonstrated quantum advantage, and the <a href="/quantum-ml/guides/quantum-vs-classical-machine-learning">classical comparison guide</a> shows why with real numbers.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ol>
+<li><a href="/quantum-ml/academy/qm-fundamentals-01">Superposition</a>, <a href="/quantum-ml/academy/qm-fundamentals-02">interference</a> and <a href="/quantum-ml/academy/qm-fundamentals-03">entanglement</a>: free, about 25 minutes each, with exercises that tell you exactly what went wrong.</li>
+<li>The <a href="/quantum-ml/lab?preset=interference-hzh">lab</a>: change one angle at a time and predict before you run.</li>
+</ol>
+</div><div class="prose"><h2 id="lessons">Lessons on this topic</h2><ul><li><a href="/quantum-ml/academy/qm-fundamentals-01">Superposition: predicting what a qubit will show</a></li><li><a href="/quantum-ml/academy/qm-fundamentals-02">Interference: making amplitudes cancel</a></li><li><a href="/quantum-ml/academy/qm-fundamentals-03">Entanglement: two qubits, one state</a></li></ul></div></article><nav class="doc-nav doc-nav--page" aria-label="On this page"><p class="doc-nav__title">On this page</p><ul><li><a href="#1-amplitudes-not-probabilities">1. Amplitudes, not probabilities</a></li><li><a href="#2-measurement-gives-one-outcome-at-a-time">2. Measurement gives one outcome at a time</a></li><li><a href="#3-interference-amplitudes-can-cancel">3. Interference: amplitudes can cancel</a></li><li><a href="#4-entanglement-states-that-belong-to-a-pair">4. Entanglement: states that belong to a pair</a></li><li><a href="#see-ideas-1-to-3-in-twelve-lines">See ideas 1 to 3 in twelve lines</a></li><li><a href="#what-quantum-computers-are-and-are-not-good-for">What quantum computers are, and are not, good for</a></li><li><a href="#where-to-go-next">Where to go next</a></li><li><a href="#lessons">Lessons on this topic</a></li></ul></nav></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

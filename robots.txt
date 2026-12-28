@@ -1,0 +1,19 @@
+User-agent: *
+Disallow: /quantum-ml/dashboard
+Disallow: /quantum-ml/account/
+Disallow: /quantum-ml/s/
+Disallow: /quantum-ml/dev/
+Disallow: /quantum-ml/signin
+Disallow: /quantum-ml/signup
+Disallow: /quantum-ml/verify
+Disallow: /quantum-ml/recover
+Disallow: /quantum-ml/reset
+Disallow: /quantum-ml/billing/
+Disallow: /quantum-ml/moderation
+Disallow: /quantum-ml/teams
+Disallow: /quantum-ml/invite
+Disallow: /quantum-ml/api/
+Disallow: /quantum-ml/dl/
+Disallow: /quantum-ml/run
+
+Sitemap: https://benjaminpilotte-ops.github.io/quantum-ml/sitemap.xml

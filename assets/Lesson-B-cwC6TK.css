@@ -1,0 +1,1 @@
+@layer app{.tutor__consent{border:0;margin:0;padding:0}.tutor__answer{margin-top:var(--s4);gap:var(--s3);display:grid}.tutor__part{border:1px solid var(--line);border-radius:var(--r-control);padding:var(--s3);background:var(--bg)}.tutor__part>:last-child{margin-bottom:0}.tutor__kind{margin-bottom:var(--s2)!important}}

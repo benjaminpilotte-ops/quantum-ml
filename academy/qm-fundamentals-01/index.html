@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Superposition: predicting what a qubit will show | Quantum ML Academy</title>
+    <meta name="description" content="Turn a rotation angle into measurement probabilities, and learn why two 50/50 qubits can still be different states." />
+    <link rel="canonical" href="https://benjaminpilotte-ops.github.io/quantum-ml/academy/qm-fundamentals-01/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quantum ML" />
+    <meta property="og:title" content="Superposition: predicting what a qubit will show | Quantum ML Academy" />
+    <meta property="og:description" content="Turn a rotation angle into measurement probabilities, and learn why two 50/50 qubits can still be different states." />
+    <meta property="og:url" content="https://benjaminpilotte-ops.github.io/quantum-ml/academy/qm-fundamentals-01/" />
+    <meta property="og:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum ML: a two-qubit classifier decision map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Superposition: predicting what a qubit will show | Quantum ML Academy" />
+    <meta name="twitter:description" content="Turn a rotation angle into measurement probabilities, and learn why two 50/50 qubits can still be different states." />
+    <meta name="twitter:image" content="https://benjaminpilotte-ops.github.io/quantum-ml/brand/og.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://benjaminpilotte-ops.github.io/quantum-ml/"},{"@type":"ListItem","position":2,"name":"Academy","item":"https://benjaminpilotte-ops.github.io/quantum-ml/academy/"},{"@type":"ListItem","position":3,"name":"Superposition: predicting what a qubit will show | Quantum ML Academy","item":"https://benjaminpilotte-ops.github.io/quantum-ml/academy/qm-fundamentals-01/"}]}</script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/sora-latin-wght-normal-CbUz4pHV.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/quantum-ml/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    />
+    <link rel="icon" href="/quantum-ml/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/quantum-ml/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/quantum-ml/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050710" />
+    <script>
+      (function () {
+        try {
+          // Dark is the design. Light is a choice the visitor makes and this browser remembers.
+          if (localStorage.getItem('qml.theme') === 'light')
+            document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/quantum-ml/assets/index-_bAz3MWA.js"></script>
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/index-CbBPUSnS.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/site-rmZVgtVy.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/academy-uVaEsmb8.css">
+    <link rel="stylesheet" crossorigin href="/quantum-ml/assets/Lesson-B-cwC6TK.css">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/markdown-BEwE61iM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Page-DxMslkoq.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/grade-DsnUGDNM.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/grade-DR8MnkzL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/local-GoORMhJ5.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/session-B095T9UL.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/academy-R3C5RzW_.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/data-CCeeg7Jg.js">
+    <link rel="modulepreload" crossorigin href="/quantum-ml/assets/Lesson-DqxuxbYw.js">
+  </head>
+  <body>
+    <div id="app" data-route="/academy/qm-fundamentals-01"><a class="q-skip" href="#main">Skip to content</a><header class="site-header" data-links="many"><nav class="q-wrap nav" aria-label="Main"><a class="nav__brand" href="/quantum-ml/" aria-label="Quantum ML home"><span class="q-logo" data-animated><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:19px;" aria-hidden="true">Quantum ML</span></span></a><ul class="nav__links"><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li></ul><div class="nav__right"><span class="nav__theme"><button title="Switch to light theme" type="button" class="q-btn q-btn-quiet q-btn-icon"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg><span class="q-sr-only">Switch to light theme</span></span></button></span><a href="/quantum-ml/lab" class="q-btn q-btn-secondary nav__launch"><span class="q-btn-body"><span>Launch Lab</span></span></a><button aria-haspopup="dialog" aria-expanded="false" type="button" class="q-btn q-btn-quiet q-btn-icon nav__menu"><span class="q-btn-body"><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span class="q-sr-only">Menu</span></span></button></div></nav></header><dialog class="q-dialog q-drawer q-drawer-right site-drawer" aria-labelledby="P0-0-title"></dialog><main id="main" tabindex="-1" data-page="/academy/qm-fundamentals-01"><!--$s--><section class="site-page lesson"><div class="q-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/academy">Academy</a></li><li aria-current="page">Superposition: predicting what a qubit will show</li></ol></nav><div class="lesson-layout"><nav class="lesson-nav doc-nav" aria-label="Lesson contents"><p class="doc-nav__title">In this lesson</p><ol><li><a href="#start">Turn a qubit</a></li><li><a href="#hadamard-coin">Experiment: Your first superposition</a></li><li><a href="#state-as-amplitudes">A qubit is described by two amplitudes</a></li><li><a href="#ry-rule">The RY rule: from angle to probability</a></li><li><a href="#ex-ry-quarter-pi">Exercise 1</a></li><li><a href="#ex-build-three-quarters">Exercise 2</a></li><li><a href="#same-odds-different-state">Same odds, different states</a></li><li><a href="#ex-plus-vs-minus">Exercise 3</a></li><li><a href="#summary">What you can do now</a></li></ol><p class="lesson-nav__status">0 of 3 exercises solved</p></nav><article class="lesson-main"><header><p class="dim">Lesson 1 of 3, about 20 minutes</p><h1 class="page-title">Superposition: predicting what a qubit will show</h1><p class="lede">Turn a rotation angle into measurement probabilities, and learn why two 50/50 qubits can still be different states.</p><details class="doc-contents no-print"><summary>Contents, 0 of 3 exercises solved</summary><nav class="doc-nav" aria-label="Contents"><ol><li><a href="#start">Turn a qubit</a></li><li><a href="#hadamard-coin">Experiment: Your first superposition</a></li><li><a href="#state-as-amplitudes">A qubit is described by two amplitudes</a></li><li><a href="#ry-rule">The RY rule: from angle to probability</a></li><li><a href="#ex-ry-quarter-pi">Exercise 1</a></li><li><a href="#ex-build-three-quarters">Exercise 2</a></li><li><a href="#same-odds-different-state">Same odds, different states</a></li><li><a href="#ex-plus-vs-minus">Exercise 3</a></li><li><a href="#summary">What you can do now</a></li></ol></nav></details></header><section class="lesson-start" id="start" aria-labelledby="start-h"><div class="lesson-text"><h2 id="start-h">Start by turning a qubit</h2><p>A qubit is the smallest part of a quantum computer. When you measure it, you get 0 or 1. How far it is turned decides how likely each one is.</p></div><figure class="turn" aria-labelledby="start-dial-h"><figcaption><h2 id="start-dial-h">Make 0 and 1 equally likely</h2></figcaption><div class="turn__view"><svg viewBox="0 0 220 220" role="img" aria-label="A qubit turned by 40 degrees away from 0."><circle class="turn__ring" cx="110" cy="110" r="78"></circle><line class="turn__axis" x1="110" y1="32" x2="110" y2="188"></line><path class="turn__arc" d="M110 82 A28 28 0 0 1 127.9980530712231 88.55075559266862"></path><line class="turn__arrow" x1="110" y1="110" x2="160.13743355555005" y2="50.24853343671972"></line><circle class="turn__tip" cx="160.13743355555005" cy="50.24853343671972" r="7"></circle><text x="110" y="20" class="turn__zero">0</text><text x="110" y="212" class="turn__one">1</text></svg><dl class="turn__odds"><div><dt>Chance of 0</dt><dd>88%</dd><span class="turn__bar" aria-hidden="true"><span class="is-zero" style="width:88%;"></span></span></div><div><dt>Chance of 1</dt><dd>12%</dd><span class="turn__bar" aria-hidden="true"><span class="is-one" style="width:12%;"></span></span></div></dl></div><div class="q-slider" data-tone="neutral"><div class="q-slider-head"><label for="P0-1" class="q-label">Turn the qubit</label><output for="P0-1" class="q-readout" aria-live="off">40°</output></div><input id="P0-1" type="range" min="0" max="180" step="1" value="40" style="--share:0.2222222222222222;" aria-valuetext="40°"/></div><p class="turn__say " role="status"><span>Pull the slider, or use the arrow keys.</span></p></figure><div class="lesson-text"><h3>What these are called</h3><p>Straight up is written <b>|0⟩</b> and read &quot;ket zero&quot;: a qubit that always gives 0. Straight down is <b>|1⟩</b>, &quot;ket one&quot;, which always gives 1. In between, two numbers say how much of each there is: <b>α</b> (alpha) for |0⟩ and <b>β</b> (beta) for |1⟩. Multiply each number by itself and you get the chance. <b>P(1)</b> is short for the chance of 1.</p><table class="lesson-names"><caption>Your qubit at 40°</caption><thead><tr><th scope="col">Result</th><th scope="col">Number</th><th scope="col">Times itself</th><th scope="col">Chance</th></tr></thead><tbody><tr><th scope="row">0</th><td>α = 0.94</td><td>0.88</td><td>88%</td></tr><tr><th scope="row">1</th><td>β = 0.34</td><td>0.12</td><td>12%</td></tr></tbody></table></div></section><div class="lesson-goals"><h2>After this lesson you can</h2><ul><li>Write a one-qubit state as two amplitudes and turn them into measurement probabilities by squaring.</li><li>Predict P(0) and P(1) after an RY(theta) rotation, and choose the angle that gives a requested probability.</li><li>Explain why a 50/50 qubit is not a qubit that is secretly 0 or secretly 1.</li></ul></div><section class="lesson-block lesson-exp" id="hadamard-coin" aria-labelledby="hadamard-coin-h"><p class="lesson-kind">Experiment</p><h2 id="hadamard-coin-h">Your first superposition</h2><p class="lesson-text">Run the circuit: one qubit starts in |0⟩, a Hadamard gate (H) acts on it, then it is measured. Look at the probability bars, then switch between the variations. For each one, write down P(1) before you run it, then check. Finally set the shot count to 20 and run several times with different seeds: the counts move around, but the probabilities do not.</p><div class="q-field lesson-pick"><label for="P0-2" class="q-label">Circuit</label><span class="q-input q-input-select"><select id="P0-2"><option selected value="0">Your first superposition</option><option value="1">RY(π/3): a quarter chance of 1</option><option value="2">RY(2π/3): three quarters chance of 1</option><option value="3">X: no superposition at all</option></select><svg class="q-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"></path></svg></span><span id="P0-2-note" class="q-note" aria-live="polite"></span></div><div class="q-skeleton" style="width:100%;" role="status"><span class="q-sr-only">Loading the circuit editor</span><span class="q-skeleton-block" style="height:420px;"></span></div><details class="q-disclosure lesson-alt"><summary><span>The results in words</span><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"></path></svg></summary><div class="q-disclosure-body"><p>Probability table for the four circuits. H: P(0) = 0.50, P(1) = 0.50, Bloch vector (1, 0, 0). RY(π/3): P(0) = 0.75, P(1) = 0.25, Bloch vector (0.87, 0, 0.50). RY(2π/3): P(0) = 0.25, P(1) = 0.75, Bloch vector (0.87, 0, -0.50). X: P(0) = 0, P(1) = 1, Bloch vector (0, 0, -1). The lab also reads these values aloud as text after every run.</p></div></details></section><section class="lesson-block prose" id="state-as-amplitudes" aria-labelledby="state-as-amplitudes-h"><h2 id="state-as-amplitudes-h">A qubit is described by two amplitudes</h2><div><p>A classical bit is 0 or 1. A qubit&#39;s state is written</p>
+<p>|ψ⟩ = α|0⟩ + β|1⟩</p>
+<p>where α and β are numbers called <strong>amplitudes</strong> (in general complex numbers). When you measure the qubit you never see α or β directly. You see a single outcome, 0 or 1, and the rule that connects the state to what you see is the <strong>Born rule</strong>:</p>
+<ul>
+<li>P(0) = |α|²</li>
+<li>P(1) = |β|²</li>
+</ul>
+<p>Because one of the two outcomes must happen, |α|² + |β|² = 1.</p>
+<p>A state with both α and β non-zero is called a <strong>superposition</strong>. The word is easy to over-read. It does not mean the qubit is &quot;0 and 1 at the same time&quot; in a way you could exploit by looking twice, and it does not mean the qubit is secretly one of the two. It means the state has two non-zero amplitudes, and those amplitudes decide the odds of each outcome. In lesson two you will see that amplitudes can also cancel, which ordinary probabilities never do.</p>
+</div></section><section class="lesson-block prose" id="ry-rule" aria-labelledby="ry-rule-h"><h2 id="ry-rule-h">The RY rule: from angle to probability</h2><div><p>The RY(θ) gate rotates the qubit&#39;s state by an angle θ. Starting from |0⟩ it produces</p>
+<p>RY(θ)|0⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩</p>
+<p>so</p>
+<ul>
+<li>P(0) = cos²(θ/2)</li>
+<li>P(1) = sin²(θ/2)</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>θ</th>
+<th>amplitude of 1, sin(θ/2)</th>
+<th>P(1)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>π/3</td>
+<td>0.5</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>π/2</td>
+<td>0.707</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>2π/3</td>
+<td>0.866</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>π</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>Two things to notice. First, the angle is <strong>halved</strong> inside the sine: θ = π takes |0⟩ all the way to |1⟩. Second, P(1) is <strong>not proportional</strong> to θ. A rotation of 3π/4, which is 75% of the way to π, gives P(1) ≈ 0.85, not 0.75.</p>
+<p>The Hadamard gate also makes P(1) = 0.5 from |0⟩. It produces the same amplitudes as RY(π/2) on |0⟩, which is why the first experiment and the π/2 row agree.</p>
+</div></section><section class="lesson-block lesson-ex" id="ex-ry-quarter-pi" aria-labelledby="ex-ry-quarter-pi-h" data-exercise="ex-ry-quarter-pi"><p class="lesson-kind">Exercise 1</p><h2 id="ex-ry-quarter-pi-h" class="lesson-ex__prompt">A qubit starts in |0⟩ and an RY(π/4) gate is applied. What is the probability of measuring 1? Give a decimal between 0 and 1, to at least 3 decimal places.</h2><form class="site-stack"><div class="q-field"><label for="P0-4" class="q-label">Your answer</label><span class="q-input"><input inputmode="decimal" value type="text" id="P0-4" aria-describedby="P0-4-note"/></span><span id="P0-4-note" class="q-note" aria-live="polite">A number, for example 0.25, 1/4 or pi/4.</span></div><div class="btn-row"><button type="submit" class="q-btn q-btn-primary"><span class="q-btn-body"><span>Check answer</span></span></button><button type="button" class="q-btn q-btn-quiet"><span class="q-btn-body"><span>Show a hint</span></span></button></div></form><div aria-live="polite"></div></section><section class="lesson-block lesson-ex" id="ex-build-three-quarters" aria-labelledby="ex-build-three-quarters-h" data-exercise="ex-build-three-quarters"><p class="lesson-kind">Exercise 2</p><h2 id="ex-build-three-quarters-h" class="lesson-ex__prompt">Build a one-qubit circuit that measures 1 with probability 0.75 (within 0.02). Use a single RY gate and choose its angle. A measurement at the end is optional and does not count toward the gate limit.</h2><form class="site-stack"><div><p class="small">Build your answer below. Allowed gates: RY, measure. At most 1 gate (measurements not counted).</p><div class="q-skeleton" style="width:100%;" role="status"><span class="q-sr-only">Loading the circuit editor</span><span class="q-skeleton-block" style="height:420px;"></span></div></div></form></section><section class="lesson-block prose" id="same-odds-different-state" aria-labelledby="same-odds-different-state-h"><h2 id="same-odds-different-state-h">Same odds, different states</h2><div><p>Compare two circuits:</p>
+<ul>
+<li><strong>A:</strong> H on |0⟩ gives (|0⟩ + |1⟩)/√2, called |+⟩.</li>
+<li><strong>B:</strong> RY(−π/2) on |0⟩ gives (|0⟩ − |1⟩)/√2, called |−⟩.</li>
+</ul>
+<p>Measured directly, both give 0 or 1 with probability 0.5. A single measurement cannot tell them apart. But they are different states: the sign of the amplitude of |1⟩ differs. Add one more H before measuring and A always gives 0 while B always gives 1. You can try this in the lab now; lesson two explains why it happens.</p>
+<p>This is also the evidence against the idea that a 50/50 qubit is secretly 0 or secretly 1. A qubit that was secretly 0 half the time and secretly 1 the other half would give 50/50 after the extra H too, not a certain answer.</p>
+<p>One more fact about measurement: it changes the state. After you measure and see 1, the qubit is |1⟩, and measuring it again immediately gives 1 again.</p>
+</div></section><section class="lesson-block lesson-ex" id="ex-plus-vs-minus" aria-labelledby="ex-plus-vs-minus-h" data-exercise="ex-plus-vs-minus"><p class="lesson-kind">Exercise 3</p><h2 id="ex-plus-vs-minus-h" class="lesson-ex__prompt">Circuit A applies H to |0⟩. Circuit B applies RY(−π/2) to |0⟩. Both are measured in the 0/1 basis and both give 0 or 1 with probability 0.5. Which statement is true?</h2><form class="site-stack"><fieldset class="lesson-options"><legend class="visually-hidden">Choose one answer</legend><label class="site-check"><input type="radio" name="ex-plus-vs-minus" value="a"/><span>A and B prepare the same state, because they give the same probabilities.</span></label><label class="site-check"><input type="radio" name="ex-plus-vs-minus" value="b"/><span>They are different states. One direct measurement cannot tell them apart, but applying H before measuring separates them: A then always gives 0 and B always gives 1.</span></label><label class="site-check"><input type="radio" name="ex-plus-vs-minus" value="c"/><span>Each qubit is secretly 0 or 1 before measurement; the circuit only hides which one.</span></label><label class="site-check"><input type="radio" name="ex-plus-vs-minus" value="d"/><span>Measuring the same qubit twice in a row gives two independent 50/50 results.</span></label></fieldset><div class="btn-row"><button type="submit" class="q-btn q-btn-secondary"><span class="q-btn-body"><span>Check answer</span></span></button><button type="button" class="q-btn q-btn-quiet"><span class="q-btn-body"><span>Show a hint</span></span></button></div></form><div aria-live="polite"></div></section><section class="lesson-block prose" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">What you can do now</h2><div><ul>
+<li>Turn amplitudes into probabilities by squaring their size.</li>
+<li>Use P(1) = sin²(θ/2) to predict an RY rotation, and invert it to pick an angle.</li>
+<li>Explain why equal probabilities do not mean equal states.</li>
+</ul>
+<p>Next: <strong>Interference</strong>, where the sign you could not see in this lesson decides the outcome.</p>
+</div></section><section class="lesson-end" aria-labelledby="end-h" data-testid="lesson-progress"><h2 id="end-h">Your progress</h2><p role="status">0 of 3 exercises solved. Your progress is saved in this browser.</p><p>Want to go further? <a href="/quantum-ml/lab?preset=superposition-ry">Open this circuit in the lab</a>.</p><nav class="lesson-steps" aria-label="Lessons"><a href="/quantum-ml/academy/qm-fundamentals-02" class="q-btn q-btn-secondary lesson-steps__next"><span class="q-btn-body"><span>Lesson 2: Interference</span><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span></a></nav></section><details class="q-disclosure"><summary><span>Search this lesson</span><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"></path></svg></summary><div class="q-disclosure-body"><aside class="tutor" aria-labelledby="tutor-h"><h2 id="tutor-h" class="visually-hidden">Search this lesson</h2><form class="site-form" style="max-width:none;"><div class="q-field"><label for="P0-6" class="q-label">A word or a question</label><span class="q-input"><input value type="text" id="P0-6" aria-describedby="P0-6-note"/></span><span id="P0-6-note" class="q-note" aria-live="polite">For example: why is the angle halved?</span></div><p class="small dim">Finds the matching sentences in this lesson. It runs in your browser and sends nothing.</p><button disabled type="submit" class="q-btn q-btn-secondary"><span class="q-btn-body"><span>Search</span></span></button></form></aside></div></details><details class="q-disclosure"><summary><span>Sources</span><svg class="q-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"></path></svg></summary><div class="q-disclosure-body"><ul class="lesson-sources"><li><cite>Quantum Computation and Quantum Information (10th anniversary edition)</cite>. M. A. Nielsen and I. L. Chuang, Cambridge University Press, 2010, section 1.2 (single qubits) and section 2.2.3 (measurement postulate).<span class="dim"> Used for: State notation, the Born rule and post-measurement state.</span></li><li><cite>Quantum Computer Science: An Introduction</cite>. N. D. Mermin, Cambridge University Press, 2007, chapter 1.<span class="dim"> Used for: Plain-language treatment of qubits and measurement.</span></li><li><a href="https://docs.quantum.ibm.com/api/qiskit/qiskit.circuit.library.RYGate" rel="noopener noreferrer">Qiskit RYGate documentation</a>. IBM Qiskit API reference, RYGate: RY(θ) = exp(−iθY/2).<span class="dim"> Used for: Rotation convention matching the engine.</span></li></ul></div></details></article></div></div></section><!--/$s--></main><footer class="site-footer"><div class="q-wrap site-footer__grid"><div class="site-footer__about"><span class="q-logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="q-logo-one" d="M3.81 7.81A13.3 13.3 0 1 1 24.85 23.94L21.99 22.29A10.1 10.1 0 1 0 7.29 8.47Z"></path><path class="q-logo-zero" d="M19.61 27.47A13.3 13.3 0 0 1 1.84 13.1L4.99 13.63A10.1 10.1 0 0 0 16.57 24.98Z"></path><path class="q-logo-boundary" d="M3.1 10.6C14.6 10.6 14.9 27.6 29.6 27.6" stroke-width="2.9" pathLength="1"></path></svg><span class="q-logo-word" style="font-size:16px;">Quantum ML</span></span><p>Simulated circuits, not quantum hardware. Work you do in the lab stays on your device.</p></div><nav class="site-footer__nav" aria-label="Footer"><div><h2>Use</h2><ul><li><a href="/quantum-ml/lab">Interactive Lab</a></li><li><a href="/quantum-ml/pricing">Pricing</a></li><li><a href="/quantum-ml/dashboard">Dashboard</a></li><li><a href="/quantum-ml/challenges">Challenges</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/quantum-ml/academy">Academy</a></li><li><a href="/quantum-ml/research">Research</a></li><li><a href="/quantum-ml/docs">Documentation</a></li><li><a href="/quantum-ml/guides">Guides</a></li></ul></div><div><h2>Quantum ML</h2><ul><li><a href="/quantum-ml/">Home</a></li><li><a href="/quantum-ml/about">About</a></li><li><a href="/quantum-ml/changelog">Changelog</a></li><li><a href="/quantum-ml/roadmap">Roadmap</a></li><li><a href="/quantum-ml/consulting">Services</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/quantum-ml/contact">Contact</a></li><li><a href="/quantum-ml/support">Support</a></li><li><a href="/quantum-ml/refunds">Refunds</a></li><li><a href="mailto:gwapnima@gmail.com">gwapnima@gmail.com</a></li></ul></div></nav></div></footer><script type="isodata"></script></div>
+  </body>
+</html>

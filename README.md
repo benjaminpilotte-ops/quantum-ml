@@ -1,8 +1,9 @@
-# Two-qubit machine learning
+# Quantum ML
 
-The website for a tested quantum machine learning package: a trained two-qubit classifier
-and a maze agent that decides by measuring qubits, shown live in 3D.
+Quantum computing, made interactive: a free lab for two-qubit machine learning that runs in your browser, with circuits,
+a maze agent, lessons and measured results, limits included.
 
-**Live site:** https://benjaminpilotte-ops.github.io/quantum-ml/
+**Live site:** https://benjaminpilotte-ops.github.io/quantum-ml/ (the earlier page is kept at `/classic/`)
 
-This repository holds the website only. The source code and trained models are available from the site for $20 a month. IBM and Qiskit are trademarks of IBM; this work is independent.
+Everything is a simulation, not quantum hardware. This repository holds the built website only. The Python source and trained
+models are available from the site for $20 a month. IBM and Qiskit are trademarks of IBM; this work is independent.

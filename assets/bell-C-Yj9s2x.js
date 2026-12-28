@@ -1,0 +1,1 @@
+var e={nQubits:2,gates:[{op:`h`,targets:[0]},{op:`cx`,targets:[0,1]}]};export{e as t};
